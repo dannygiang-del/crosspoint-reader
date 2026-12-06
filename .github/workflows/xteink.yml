@@ -13,11 +13,13 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: recursive
-      - name: Apply the calendar patch
+      - name: Apply the calendar patches
         run: |
           set -euo pipefail
-          base64 -d xteink/calendar.patch.gz.b64 | gunzip > /tmp/calendar.patch
-          git apply /tmp/calendar.patch
+          for p in xteink/calendar.patch.gz.b64 xteink/tabs.patch.gz.b64 xteink/sleep.patch.gz.b64; do
+            base64 -d "$p" | gunzip > /tmp/p.patch
+            git apply /tmp/p.patch
+          done
           git status --short
       - uses: actions/setup-python@v6
         with:
